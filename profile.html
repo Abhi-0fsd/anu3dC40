@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#eef6ff;
+  text-align:center;
+  padding-top:50px;
+}
+
+.avatar{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#ac1896;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  margin:auto;
+}
+
+button{
+  padding:10px 20px;
+  background:red;
+  color:white;
+  border:none;
+  border-radius:6px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="avatar"></div>
+<h2 id="name"></h2>
+<p id="email"></p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+
+  document.getElementById("name").innerText = user.name;
+  document.getElementById("email").innerText = user.email;
+
+  let letter = user.name.charAt(0).toUpperCase();
+
+  document.getElementById("avatar").innerHTML =
+    `<div class="avatar">${letter}</div>`;
+
+}else{
+
+  alert("Login first 🔐");
+
+  localStorage.setItem("redirectAfterLogin", "profile.html");
+
+  window.location.href = "login.html";
+}
+
+// LOGOUT
+function logout(){
+  localStorage.removeItem("user");
+  localStorage.removeItem("userLogin");
+
+  alert("Logged out 👋");
+
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
